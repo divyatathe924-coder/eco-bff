@@ -1,13 +1,12 @@
 # EARTHLY — Conscious Choices. Better Planet.
 
-Full-stack sustainable e-commerce marketplace available in **two complete runnable editions**:
+Full-stack sustainable e-commerce marketplace available in **one complete runnable editions**:
 
 1. **Python + Django + MySQL + HTML5 + CSS3 + Vanilla JavaScript Edition** (`django_backend/`)
-2. **Live Preview Edition (Node.js/Express + SQLite + React/TypeScript)** (root directory)
 
 ---
 
-## Run the Python + Django + MySQL + HTML/CSS/JS Edition (VS Code / Windows / macOS / Linux)
+## Run the Python + Django + MySQL + HTML/CSS/JS Edition (VS Code)
 
 ### Step 1: Create the MySQL Database
 Open **MySQL Workbench** or **MySQL Shell** and run:
