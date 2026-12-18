@@ -1,0 +1,414 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#14532D" />
+  <title>EARTHLY — Conscious Choices. Better Planet.</title>
+  <meta name="description" content="EARTHLY — Conscious Choices. Better Planet. Shop verified plastic-free bottles, organic botanical skincare, zero-waste kitchen essentials, and sustainable living goods." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{% static 'store/css/styles.css' %}" />
+</head>
+<body>
+  <div id="toast-container" aria-live="polite"></div>
+
+  <!-- MAIN STOREFRONT SHELL -->
+  <div id="storefront-shell">
+  <!-- HEADER & NAVBAR (Calm Editorial Navigation) -->
+  <header class="site-header">
+    <div class="topbar" id="top-promo-bar">
+      <div class="container-1800 topbar-inner">
+        <div class="topbar-left">
+          <span class="topbar-item">
+            <span data-i18n="deliveryBanner">Free carbon-neutral delivery over ₹4,999 · 100% Plastic-Free</span>
+          </span>
+          <span class="topbar-divider">·</span>
+          <span class="promo-copy">
+            Code <button type="button" class="promo-chip" data-promo="EARTH15">EARTH15</button> for 15% off
+          </span>
+        </div>
+        <div class="topbar-right">
+          <button type="button" id="topbar-orders-btn" class="text-link-light" data-i18n="trackOrders">Track Orders</button>
+          <button type="button" id="nav-guide-btn" class="text-link-light" data-i18n="ecoStandards">Eco Standards</button>
+          <button type="button" id="nav-admin-btn" class="text-link-light" data-i18n="storeAdmin">Store Admin</button>
+          <button type="button" id="dismiss-promo-btn" class="text-link-light" aria-label="Dismiss announcement" title="Dismiss">✕</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="main-nav">
+      <div class="container-1800 main-nav-inner">
+        <a href="#top" class="brand-logo" id="logo-reset">
+          <span class="brand-leaf">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+          </span>
+          <div>
+            <strong>EARTHLY</strong>
+            <small>CONSCIOUS MARKETPLACE</small>
+          </div>
+        </a>
+
+        <div class="search-wrap" id="search-wrap">
+          <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input
+            type="search"
+            id="search-input"
+            autocomplete="off"
+            placeholder="Search clean beauty, jade rollers, copper tumblers, linen..."
+          />
+          <div id="suggest-dropdown" class="suggest-dropdown hidden"></div>
+        </div>
+
+        <div class="nav-actions">
+          <button type="button" id="theme-toggle" class="btn-icon-circle" title="Toggle Dark Mode" aria-label="Toggle Dark Mode">
+            <span id="theme-icon">🌙</span>
+          </button>
+          <button type="button" id="wishlist-open-btn" class="btn-nav-glass">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+            <span data-i18n="wishlist">Wishlist</span>
+            <span class="count-badge hidden" id="wishlist-count">0</span>
+          </button>
+          <button type="button" id="auth-account-btn" class="btn-login-pill">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span id="auth-btn-label" data-i18n="login">Login</span>
+          </button>
+          <button type="button" id="cart-open-btn" class="btn-cart-white">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            <span data-i18n="cart">Bag</span>
+            <span class="count-badge badge-green hidden" id="cart-count">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <nav class="sub-nav" id="sub-nav-wrap">
+      <div class="container-1800 sub-nav-outer">
+        <div class="mega-trigger-wrap" id="mega-wrap">
+          <button type="button" id="mega-menu-btn" class="mega-trigger-btn">
+            <span>☰ Browse All (<span id="mega-dept-count">12</span>)</span>
+          </button>
+          <div id="mega-menu-panel" class="mega-menu-panel hidden"></div>
+        </div>
+        <div class="sub-nav-inner" id="sub-nav"></div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- 1. EDITORIAL HERO + CLEAN STUDIO SPOTLIGHT -->
+    <section class="container-1800 hero-grid">
+      <div class="hero-banner hero-photo-banner" id="hero-banner">
+        <img id="hero-bg-img" class="hero-bg-img" src="{% static 'store/images/hero_campaign_apothecary_1797510294105.jpg' %}" alt="EARTHLY Editorial Campaign" />
+        <div class="hero-photo-scrim" aria-hidden="true"></div>
+        <div class="hero-top">
+          <span class="hero-eyebrow" id="hero-eyebrow">SEASONAL ATELIER EDIT · 100% PLASTIC-FREE</span>
+          <div class="hero-arrows">
+            <button type="button" id="hero-prev" aria-label="Previous Slide">‹</button>
+            <button type="button" id="hero-next" aria-label="Next Slide">›</button>
+          </div>
+        </div>
+        <div class="hero-body hero-body-editorial">
+          <div class="hero-copy">
+            <h1 id="hero-title">Choose Better. Live Lighter.</h1>
+            <p id="hero-subtitle">Shop 48 studio-verified sustainable essentials crafted from bamboo, copper, stoneware clay, and cold-pressed botanicals.</p>
+            <div class="hero-cta-row">
+              <button type="button" id="hero-cta-btn" class="btn-yellow" data-i18n="shopSustainably">Shop Collection →</button>
+              <button type="button" id="hero-finder-btn" class="btn-glass">Guided Eco Finder</button>
+            </div>
+          </div>
+        </div>
+        <div class="hero-footer">
+          <div class="hero-featured-row">
+            <span class="hero-caption-label" id="hero-caption-label">Studio Apothecary &amp; Hydration</span>
+            <span class="topbar-divider">·</span>
+            <span id="hero-slide-counter" style="font-size:11px;font-weight:600;color:rgba(255,255,255,0.78);letter-spacing:0.08em;">01 / 03</span>
+          </div>
+          <div class="hero-dots" id="hero-dots"></div>
+        </div>
+      </div>
+
+      <aside class="studio-spotlight" id="studio-spotlight"></aside>
+    </section>
+
+    <!-- 2. QUIET HAIRLINE STANDARDS STRIP -->
+    <section class="container-1800 section-tight">
+      <div class="trust-strip">
+        <div class="trust-item">
+          <span class="trust-ico">🌿</span>
+          <div>
+            <strong>100% Plastic-Free Parcels</strong>
+            <small>FSC kraft mailers &amp; starch tape</small>
+          </div>
+        </div>
+        <div class="trust-item">
+          <span class="trust-ico">🏺</span>
+          <div>
+            <strong id="trust-brands-count">14 Audited Maker Studios</strong>
+            <small>Direct fair-trade sourcing</small>
+          </div>
+        </div>
+        <div class="trust-item">
+          <span class="trust-ico">✓</span>
+          <div>
+            <strong id="trust-products-count">48 Studio-Verified Goods</strong>
+            <small>Full batch &amp; material provenance</small>
+          </div>
+        </div>
+        <div class="trust-item">
+          <span class="trust-ico">↺</span>
+          <div>
+            <strong>30-Day Circular Returns</strong>
+            <small>Carbon-neutral EV doorstep pickup</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SHOP BY DEPARTMENT (4 SINGLE-IMAGE CARDS) -->
+    <section class="container-1800 section-gap editorial-reveal">
+      <div class="section-head" style="margin-bottom:14px;">
+        <div>
+          <p class="section-kicker">Curated Departments</p>
+          <h2>Shop by Department</h2>
+        </div>
+        <button type="button" id="dept-view-all-btn" class="link-orange">Browse all 48 essentials →</button>
+      </div>
+      <div class="quadrant-grid" id="quadrant-grid"></div>
+    </section>
+
+    <!-- 4. COMPLETE SUSTAINABLE MARKETPLACE -->
+    <section class="container-1800 section-gap" id="catalog-section">
+      <div class="catalog-layout">
+        <aside class="filter-sidebar">
+          <div class="filter-head">
+            <strong data-i18n="filters">Refine</strong>
+            <button type="button" id="clear-all-filters" class="link-orange" data-i18n="clearAll">Reset</button>
+          </div>
+
+          <div class="filter-group">
+            <div class="filter-label-row">
+              <span>Price Ceiling</span>
+              <strong id="price-cap-label" class="text-green">Up to ₹15,000</strong>
+            </div>
+            <input type="range" id="price-range" min="1000" max="15000" step="250" value="15000" />
+            <div class="cap-chips" id="price-cap-chips">
+              <button type="button" data-cap="2500">Under ₹2,500</button>
+              <button type="button" data-cap="4000">Under ₹4,000</button>
+              <button type="button" data-cap="7000">Under ₹7,000</button>
+              <button type="button" data-cap="15000" class="active">All Prices</button>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <p class="filter-title">Minimum Rating</p>
+            <div class="rating-list" id="rating-filter-list">
+              <button type="button" data-rating="0" class="active">All Verified Ratings</button>
+              <button type="button" data-rating="4.8">4.8★ &amp; above</button>
+              <button type="button" data-rating="4.9">4.9★ &amp; above</button>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <p class="filter-title">Departments</p>
+            <div class="dept-list" id="sidebar-dept-list"></div>
+          </div>
+
+          <div class="filter-group">
+            <label for="sidebar-brand-select" class="filter-title">Maker Studio</label>
+            <select id="sidebar-brand-select" class="select-input"></select>
+          </div>
+
+          <div class="filter-group">
+            <label class="stock-check-row">
+              <span>Ready to Dispatch Only</span>
+              <input type="checkbox" id="only-in-stock-check" />
+            </label>
+          </div>
+
+          <div class="filter-group">
+            <p class="filter-title">Delivery Hub ETA</p>
+            <input type="text" id="pincode-input" maxlength="6" value="560001" placeholder="560001" class="text-input mono" />
+            <div id="pincode-eta-box" class="pincode-eta-box"></div>
+          </div>
+        </aside>
+
+        <div class="catalog-main">
+          <div class="catalog-toolbar">
+            <div class="catalog-toolbar-top">
+              <div>
+                <h2 id="catalog-heading" data-i18n="curatedCatalog">Curated Marketplace</h2>
+                <p class="muted" id="catalog-count-label">Showing 48 studio-verified essentials</p>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+                <div class="view-switcher">
+                  <button type="button" id="view-grid-btn" class="active" title="Grid view">▦ Grid</button>
+                  <button type="button" id="view-list-btn" title="Editorial List view">☰ List</button>
+                </div>
+                <div class="sort-tabs" id="sort-tabs">
+                  <button type="button" data-sort="popularity" class="active">Popularity</button>
+                  <button type="button" data-sort="rating">Top Rated</button>
+                  <button type="button" data-sort="price_asc">Price ↑</button>
+                  <button type="button" data-sort="price_desc">Price ↓</button>
+                  <button type="button" data-sort="newest">Newest</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="values-strip-wrap">
+              <span class="values-strip-label" data-i18n="shopByValues">Eco Standard</span>
+              <div class="values-strip" id="values-grid"></div>
+              <button type="button" id="clear-value-btn" class="link-orange hidden">Clear</button>
+            </div>
+          </div>
+
+          <div id="active-filter-chips" class="active-filter-chips hidden"></div>
+          <div id="active-brand-banner" class="hidden"></div>
+          <div class="product-grid" id="catalog-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. ROUTINE SWAP STUDIO -->
+    <section class="container-1800 section-gap editorial-reveal" id="routine-studio"></section>
+
+    <!-- 6. FEATURED MAKER STUDIOS -->
+    <section class="container-1800 section-gap editorial-reveal" id="featured-brands">
+      <div class="card-panel">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Audited Partners</p>
+            <h2 data-i18n="featuredBrands">Maker Studios</h2>
+            <p class="muted">Independent studios vetted for clean formulations and transparent supply chains.</p>
+          </div>
+        </div>
+        <div class="brands-row" id="brands-row"></div>
+      </div>
+    </section>
+
+    <!-- 7. ATELIER CRAFT PROVENANCE & CUSTOMER PROOF -->
+    <section class="container-1800 section-gap editorial-reveal" id="editorial-craft-section"></section>
+
+    <!-- 8. OUR IMPACT TOGETHER (SOFT SAGE PANEL) -->
+    <section class="container-1800 section-gap editorial-reveal">
+      <div class="impact-banner">
+        <p class="impact-eyebrow">VERIFIED COMMUNITY LEDGER</p>
+        <h2>Our Impact Together</h2>
+        <p class="impact-sub">Every EARTHLY order contributes directly to reforestation, plastic prevention, and watershed restoration.</p>
+        <div class="impact-cards" id="impact-cards"></div>
+      </div>
+    </section>
+
+    <!-- 9. RECENTLY VIEWED (ONLY WHEN USER INSPECTS AN ITEM) -->
+    <section class="container-1800 section-gap editorial-reveal" id="recommended-section"></section>
+
+    <!-- 10. NEWSLETTER -->
+    <section class="container-1800 section-gap editorial-reveal">
+      <div class="newsletter-box">
+        <div>
+          <h2>Join the Plastic-Free Journal</h2>
+          <p class="muted">Receive seasonal low-waste living guides, early artisan batch notes, and welcome code <strong class="text-green">EARTH15</strong>.</p>
+        </div>
+        <form id="newsletter-form" class="newsletter-form">
+          <input type="email" id="newsletter-email" required placeholder="you@example.com" />
+          <button type="submit" class="btn-green-sm" style="padding:11px 22px;border-radius:999px;">Subscribe</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- 4-COLUMN FLAGSHIP FOOTER -->
+  <footer class="site-footer">
+    <div class="container-1800">
+      <div class="footer-grid-4">
+        <div>
+          <div class="footer-brand">
+            <span class="brand-leaf-sm">🌿</span>
+            <div>
+              <strong>EARTHLY</strong>
+              <small style="display:block;font-size:9px;letter-spacing:0.16em;color:#6EE7B7;font-family:'Plus Jakarta Sans',sans-serif;">CONSCIOUS RETAIL HOUSE</small>
+            </div>
+          </div>
+          <p class="footer-sub">Direct-from-atelier marketplace for plastic-free hydration, cold-pressed clean beauty, and GOTS organic home textiles across India.</p>
+          <p class="footer-cert-line">B-Corp Aligned · Zero-Plastic Fulfillment · EV Last-Mile</p>
+        </div>
+
+        <div>
+          <p class="footer-col-title">Shop Departments</p>
+          <ul class="footer-col-list" id="footer-dept-links">
+            <li><button type="button" data-footer-cat="womens-clean-beauty">Women's Clean Beauty</button></li>
+            <li><button type="button" data-footer-cat="facial-tools-rituals">Facial Tools &amp; Rituals</button></li>
+            <li><button type="button" data-footer-cat="organic-skincare">Organic Skincare</button></li>
+            <li><button type="button" data-footer-cat="reusable-bottles">Reusable Bottles</button></li>
+            <li><button type="button" data-footer-cat="zero-waste-essentials">Zero-Waste Kitchen</button></li>
+            <li><button type="button" data-footer-cat="sustainable-bedding-bath">Bedding &amp; Bath</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="footer-col-title">Studio &amp; Support</p>
+          <ul class="footer-col-list">
+            <li><button type="button" id="footer-finder-btn">Eco Finder Quiz</button></li>
+            <li><button type="button" id="footer-quote-btn">Corporate Bulk RFQs</button></li>
+            <li><button type="button" id="footer-guide-btn" data-i18n="sustainabilityGuide">Sustainability Guide</button></li>
+            <li><button type="button" id="footer-orders-btn" data-i18n="trackOrders">Track Orders</button></li>
+            <li><button type="button" id="footer-admin-btn" data-i18n="storeAdmin">Store Admin</button></li>
+            <li><button type="button" id="footer-compare-btn" class="hidden">⚖️ <span data-i18n="compare">Compare</span> (<span id="footer-compare-count">0</span>)</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="footer-col-title">Store &amp; Dispatch Hub</p>
+          <p class="footer-sub" id="footer-pin-status">Active Delivery PIN: <strong style="color:#fff;">560001</strong> (Bengaluru EV Micro-Hub)</p>
+          <p class="footer-sub" style="margin-top:8px;">Free EV carbon-neutral shipping on orders over ₹4,999.</p>
+          <div style="margin-top:14px;">
+            <label class="lang-picker footer-lang-picker" aria-label="Select Language">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+              <select id="lang-select">
+                <option value="en">English (EN)</option>
+                <option value="hi">हिन्दी (HI)</option>
+                <option value="es">Español (ES)</option>
+                <option value="fr">Français (FR)</option>
+                <option value="mr">मराठी (MR)</option>
+              </select>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© EARTHLY Retail House. All artisan batches verified for material transparency.</span>
+        <span>Zero Virgin Plastic · INR (₹) Storefront · 30-Day Circular Returns</span>
+      </div>
+    </div>
+  </footer>
+  </div><!-- end #storefront-shell -->
+
+  <!-- FLOATING COMPARE TRAY -->
+  <div id="compare-tray" class="compare-tray hidden">
+    <div id="compare-tray-thumbs" class="compare-thumbs"></div>
+    <button type="button" id="open-compare-modal" class="btn-green-sm">⚖️ Compare (<span id="compare-count">0</span>/3)</button>
+    <button type="button" id="clear-compare-btn" class="link-muted">Clear</button>
+  </div>
+
+  <!-- CART DRAWER -->
+  <div id="cart-drawer-backdrop" class="drawer-backdrop hidden">
+    <div class="cart-drawer" role="dialog" aria-modal="true" aria-label="Shopping Cart">
+      <div class="drawer-header">
+        <h3>🛍️ Your Bag (<span id="drawer-cart-count">0</span>)</h3>
+        <button type="button" id="close-cart-btn" class="close-x">✕</button>
+      </div>
+      <div class="drawer-body" id="cart-drawer-body"></div>
+    </div>
+  </div>
+
+  <!-- MODAL SHELL -->
+  <div id="modal-backdrop" class="modal-backdrop hidden">
+    <div class="modal-shell" id="modal-shell" role="dialog" aria-modal="true"></div>
+  </div>
+
+  <script src="{% static 'store/js/app.js' %}"></script>
+</body>
+</html>
